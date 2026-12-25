@@ -1,0 +1,40 @@
+{
+  "name": "po-agent",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@sap/cds": "^10",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^3",
+    "cds-plugin-ui5": "^0.17.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-po-agent": "cds watch --open poagent/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-poapp": "cds watch --open poapp/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "pometadata": {
+        "kind": "odata-v2",
+        "model": "srv/external/pometadata",
+        "credentials": {
+          "destination": "SBX_010",
+          "path": "/sap/opu/odata/sap/ZUI_PO_SB_V2"
+        }
+      }
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/po-agent",
+    "app/poapp"
+  ]
+}
